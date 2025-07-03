@@ -13,12 +13,15 @@ const gridDimenX = 10;
 export default ({ droppingItem }) => {
     const [layout, setLayout] = React.useState([]);
     const [droppingItemHeight, setDroppingItemHeight] = React.useState(1);
+    const [droppingItemWidth, setDroppingItemWidth] = React.useState(1);
     const [draggedItemId, setDraggedItemId] = React.useState(null);
     const [flashReject, setFlashReject] = React.useState(false);
 
     useEffect(() => {
         if (!droppingItem) return;
-        setDroppingItemHeight(operators.find(op => op.id === droppingItem)?.height ?? 1);
+        const gate = operators.find(op => op.id === droppingItem);
+        setDroppingItemHeight(gate?.height ?? 1);
+        setDroppingItemWidth(gate?.width ?? 1);
     }, [droppingItem]);
 
     const operatorMap = React.useMemo(() => {
@@ -135,7 +138,7 @@ export default ({ droppingItem }) => {
                 droppingItem={{
                     i: '__dropping-elem__',
                     h: droppingItemHeight,
-                    w: 1,
+                    w: droppingItemWidth,
                 }}
                 isBounded={false}
                 isDroppable={true}
@@ -186,7 +189,7 @@ export default ({ droppingItem }) => {
                 })}
             </ReactGridLayout>
 
-            {/* ➤ Grid vertical guidelines */}
+            {/* ➔ Grid vertical guidelines */}
             <div className="absolute inset-0 z-10 pointer-events-none">
                 {[...Array(gridDimenX)].map((_, x) => (
                     <div
@@ -200,7 +203,7 @@ export default ({ droppingItem }) => {
                 ))}
             </div>
 
-            {/* ➤ Horizontal lines for qubits */}
+            {/* ➔ Horizontal lines for qubits */}
             <div className="absolute top-0 left-0 z-10"
                 style={{
                     width: `${2 * containerPadding.x + (gridDimenX) * (size + margin.x) + size / 2}px`,

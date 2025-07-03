@@ -17,32 +17,36 @@ const Operators = ({ setDroppingItem }) => {
         {operators.length > 0 ? (
           operators.map((op) => (
             <div
-              key={op.id} // Use a unique identifier
+              key={op.id}
               title={op.title}
               draggable
               onDragStart={(e) =>
-                onDragStart(e, op.id, op.title === 'Custom Gate')
+                onDragStart(e, op.id, op.isCustom)
               }
               className="flex flex-col items-center cursor-pointer"
-              aria-label={`Drag ${op.title}`} // Accessibility improvement
+              aria-label={`Drag ${op.title}`}
             >
-              <svg height={size} width={size} xmlns="http://www.w3.org/2000/svg">
+              <svg
+                height={op.height * size + (op.height - 1) * 10}
+                width={op.width * (size + 10) - 10}
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <rect
                   fill={op.fill}
-                  height={size}
-                  width={size}
+                  height={op.height * size + (op.height - 1) * 10}
+                  width={op.width * (size + 10) - 10}
                   rx="4"
                   x="0"
                   y="0"
                 />
                 <text x="10" y="22" fill="black" fontSize="14">
-                  {op.icon}
+                  {op.icon?.props?.children || '?'}
                 </text>
               </svg>
             </div>
           ))
         ) : (
-          <div>No operators available</div> // Handle empty state
+          <div>No operators available</div>
         )}
       </div>
     </div>
